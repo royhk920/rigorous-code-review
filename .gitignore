@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Maintainer-only notes — never commit this file.
+MAINTAINER-NOTES.md
