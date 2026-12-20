@@ -44,7 +44,7 @@ Nothing to install. You need Python 3.10 or newer; the CLI and the tests
 use only the Python standard library.
 
 ```sh
-git clone <this-repo-url>
+git clone https://github.com/royhk920/rigorous-code-review.git
 cd rigorous-code-review
 ```
 
