@@ -1,0 +1,32 @@
+name: Review pack report
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  review-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Fetch the CLI (or vendor rigorous_review.py and drop this step).
+      - name: Get rigorous-code-review
+        run: git clone --depth 1 https://github.com/royhk920/rigorous-code-review.git .rigorous-code-review
+
+      # Change review/input.json to the path of your own review pack.
+      # Invalid pack JSON fails this step (CLI exit code 2).
+      - name: Render the review report
+        run: >-
+          python3 .rigorous-code-review/rigorous_review.py
+          review/input.json -o review-report.md
+
+      - name: Upload the report
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-report
+          path: review-report.md
