@@ -13,6 +13,26 @@ The tool validates and formats a review pack. It does not run the code
 under review, fetch anything, or decide the outcome: the grades describe
 the supplied evidence, and the sign-off belongs to the reviewer.
 
+## Try it in one minute
+
+You need Python 3.10 or newer. There is nothing to install — the CLI
+uses only the standard library.
+
+```sh
+git clone https://github.com/royhk920/rigorous-code-review.git
+cd rigorous-code-review
+python3 rigorous_review.py examples/batch-counter/input.json
+```
+
+That prints a full evidence-graded report for the worked example:
+8 claims graded 4 PROVED, 1 TESTED and 3 UNVERIFIED, with the defect
+and its counterexample called out. To write your own review, copy the example pack, edit it, and render it the same way — the pack format is
+summarised in `python3 rigorous_review.py --help`.
+
+Want the report generated in CI? See
+[`examples/github-actions/`](examples/github-actions/) for a
+copy-and-adapt workflow.
+
 ## The five steps
 
 The report follows a five-step review method:
